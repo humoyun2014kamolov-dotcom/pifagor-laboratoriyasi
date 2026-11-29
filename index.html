@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pifagor Teoremasi — 8-sinf Interaktiv Geometriya Laboratoriyasi</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.82);
+      --bg-card-hover: rgba(23, 33, 58, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(34, 211, 238, 0.35);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.16);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.16);
+      --gold: #fbbf24;
+      --gold-deep: #f59e0b;
+      --gold-dim: rgba(251, 191, 36, 0.16);
+      --rose: #fb7185;
+      --rose-dim: rgba(251, 113, 133, 0.14);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.08), transparent 34%),
+        radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.06), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Color utilities */
+    .c-a { color: var(--cyan); }
+    .c-b { color: var(--emerald-bright); }
+    .c-c { color: var(--gold); }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(251, 191, 36, 0.2));
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.18);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .xp-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(9, 14, 28, 0.95));
+      border: 1px solid var(--border-subtle);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 26px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.45), rgba(16, 185, 129, 0.25), rgba(251, 191, 36, 0.4));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+
+    .legend-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-a { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+    .dot-b { background: var(--emerald-bright); box-shadow: 0 0 10px var(--emerald); }
+    .dot-c { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #0ea5e9);
+      color: #031521;
+      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.3);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 14px 32px rgba(34, 211, 238, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #022014;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.28);
+    }
+    .btn-emerald:hover {
+      box-shadow: 0 14px 32px rgba(52, 211, 153, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hero-formula-card {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .big-theorem {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-mini-svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+    }
+
+    /* Section shell */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 68ch;
+      margin-top: 6px;
+    }
+
+    /* Jonli Pifagor layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .canvas-wrap {
+      background: #060a13;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 440px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel-box {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .val-badge {
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .val-a { background: var(--cyan-dim); color: var(--cyan); }
+    .val-b { background: var(--emerald-dim); color: var(--emerald-bright); }
+    .val-c { background: var(--gold-dim); color: var(--gold); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].range-a::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      border: 2px solid #042029;
+    }
+    input[type="range"].range-b::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 12px var(--emerald);
+      border: 2px solid #022014;
+    }
+    input[type="range"].range-c::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      border: 2px solid #2b1d02;
+    }
+
+    input[type="range"].range-a::-moz-range-thumb {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid #042029;
+      background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
+    }
+    input[type="range"].range-b::-moz-range-thumb {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid #022014;
+      background: var(--emerald-bright); box-shadow: 0 0 12px var(--emerald);
+    }
+
+    .live-formula-box {
+      text-align: center;
+      padding: 18px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(7, 11, 20, 0.9));
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .formula-line {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-family: 'Consolas', 'Fira Code', monospace;
+      margin-bottom: 6px;
+    }
+
+    .formula-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-family: 'Consolas', 'Fira Code', monospace;
+    }
+
+    .triple-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(16, 185, 129, 0.18));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.96rem;
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .triple-banner.visible {
+      display: flex;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--gold-dim);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: var(--gold);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .switch-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .area-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-mini {
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .stat-mini .lbl {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .stat-mini .num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Suvli Isbot */
+    .water-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .water-canvas-wrap {
+      background: #060a13;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 410px;
+    }
+
+    .water-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .water-status-card {
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald-bright), var(--gold));
+      transition: width 0.08s linear;
+    }
+
+    .water-btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .water-btn-row .btn {
+      flex: 1;
+      min-width: 145px;
+    }
+
+    .proof-msg {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .proof-msg.done {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--emerald-bright);
+    }
+
+    /* Hayotiy Missiyalar */
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .mission-card {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mission-card:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .mission-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mission-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .mission-head h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .mission-scene {
+      background: #060a13;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .mission-result {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      font-size: 0.9rem;
+    }
+
+    .mission-result .res-main {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .mission-extra {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--emerald-bright);
+      font-weight: 700;
+    }
+
+    /* Viktorina */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .xp-card {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rank-badge {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(251, 191, 36, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      text-align: center;
+    }
+
+    .rank-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .rank-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .rank-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .tier-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+    }
+
+    .tier-item.active {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .quiz-card {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .quiz-question {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(34, 211, 238, 0.1);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .opt-btn.correct {
+      background: var(--emerald-dim);
+      border-color: var(--emerald-bright);
+      color: var(--emerald-bright);
+    }
+
+    .opt-btn.wrong {
+      background: var(--rose-dim);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+      animation: popIn 0.25s ease;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--emerald-dim);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+
+    .quiz-feedback.bad {
+      background: var(--rose-dim);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #ffe4e6;
+    }
+
+    .quiz-summary {
+      text-align: center;
+      padding: 18px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.9);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero,
+      .lab-grid,
+      .water-layout,
+      .quiz-shell {
+        grid-template-columns: 1fr;
+      }
+      .missions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px 14px 48px;
+      }
+      .section-card,
+      .hero {
+        padding: 22px 18px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">📐</span>
+        <span>Pifagor Laboratoriyasi</span>
+      </a>
+      <nav class="nav-links" aria-label="Bo‘limlar">
+        <a href="#jonli-pifagor">Jonli Pifagor</a>
+        <a href="#suvli-isbot">Suvli isbot</a>
+        <a href="#hayotiy-missiyalar">Hayotiy missiyalar</a>
+        <a href="#viktorina">Viktorina</a>
+      </nav>
+      <div class="xp-pill" id="navXpPill">
+        <span>⭐</span>
+        <span id="navXpText">0 XP • Pifagor Shogirdi</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">8-sinf Geometriya • Interaktiv dars</div>
+        <h1>
+          Pifagor teoremasini <span class="c-a">ko‘rib</span>, <span class="c-b">sinab</span> va <span class="c-c">o‘ynab</span> o‘rganing!
+        </h1>
+        <p>
+          To‘g‘ri burchakli uchburchakning har bir tomonida kvadratlar yashiringan. Katetlar kvadratlarining yig‘indisi doimo gipotenuza kvadratiga teng ekanini jonli chizmalar, suvli tajriba va hayotiy masalalar orqali kashf eting.
+        </p>
+        <div class="legend-chips">
+          <span class="chip"><span class="dot dot-a"></span><span class="c-a">Katet a</span> — Havoriy</span>
+          <span class="chip"><span class="dot dot-b"></span><span class="c-b">Katet b</span> — Yashil</span>
+          <span class="chip"><span class="dot dot-c"></span><span class="c-c">Gipotenuza c</span> — Oltin</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#jonli-pifagor" class="btn btn-primary">Tajribani boshlash ↓</a>
+          <a href="#suvli-isbot" class="btn btn-ghost">Suvli isbotni ko‘rish</a>
+        </div>
+      </div>
+
+      <div class="hero-formula-card">
+        <div class="big-theorem">
+          <span class="c-a">a²</span> + <span class="c-b">b²</span> = <span class="c-c">c²</span>
+        </div>
+        <svg class="hero-mini-svg" viewBox="0 0 240 165" aria-hidden="true">
+          <defs>
+            <linearGradient id="hypGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+          </defs>
+          <!-- Right angle marker -->
+          <path d="M55 112 L73 112 L73 130" fill="none" stroke="#94a3b8" stroke-width="2" />
+          <!-- Triangle -->
+          <polygon points="55,30 55,130 195,130" fill="rgba(255,255,255,0.04)" />
+          <!-- Side a -->
+          <line x1="55" y1="30" x2="55" y2="130" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" />
+          <!-- Side b -->
+          <line x1="55" y1="130" x2="195" y2="130" stroke="#34d399" stroke-width="5" stroke-linecap="round" />
+          <!-- Side c -->
+          <line x1="55" y1="30" x2="195" y2="130" stroke="url(#hypGrad)" stroke-width="5" stroke-linecap="round" />
+          <!-- Labels -->
+          <text x="36" y="85" fill="#22d3ee" font-size="18" font-weight="800" font-family="sans-serif">a</text>
+          <text x="122" y="152" fill="#34d399" font-size="18" font-weight="800" font-family="sans-serif">b</text>
+          <text x="134" y="72" fill="#fbbf24" font-size="18" font-weight="800" font-family="sans-serif">c</text>
+          <text x="64" y="124" fill="#94a3b8" font-size="11" font-weight="700">90°</text>
+        </svg>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">
+          To‘g‘ri burchak qarshisidagi eng uzun tomon <strong>gipotenuza</strong> deyiladi.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. Jonli Pifagor -->
+    <section class="section-card" id="jonli-pifagor">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">1-bo‘lim • Interaktiv Chizma</span>
+          <h2>Jonli Pifagor</h2>
+          <p class="section-desc">
+            Slayderlar yordamida <strong class="c-a">a</strong> va <strong class="c-b">b</strong> katetlarni o‘zgartiring. Har bir tomon ustidagi <strong>1×1 katakchali kvadratlar</strong> yuzasini solishtiring va mashhur Pifagor uchliklarini toping!
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="canvas-wrap">
+          <canvas id="pythagorasCanvas"></canvas>
+        </div>
+
+        <div class="control-panel">
+          <div class="panel-box slider-group">
+            <div class="slider-item">
+              <label for="sliderA">
+                <span><span class="c-a">Katet a</span> uzunligi</span>
+                <span class="val-badge val-a" id="valA">3</span>
+              </label>
+              <input type="range" id="sliderA" class="range-a" min="1" max="10" step="1" value="3" />
+            </div>
+
+            <div class="slider-item">
+              <label for="sliderB">
+                <span><span class="c-b">Katet b</span> uzunligi</span>
+                <span class="val-badge val-b" id="valB">4</span>
+              </label>
+              <input type="range" id="sliderB" class="range-b" min="1" max="10" step="1" value="4" />
+            </div>
+
+            <div class="toggle-row">
+              <span id="rangeLabel">Slayder chegarasi: 1–10</span>
+              <button type="button" class="switch-btn" id="toggleRangeBtn">1–17 rejimini yoqish</button>
+            </div>
+          </div>
+
+          <div class="live-formula-box">
+            <div class="formula-line" id="formulaMain">
+              <span class="c-a">3²</span> + <span class="c-b">4²</span> = <span class="c-c">5²</span>
+            </div>
+            <div class="formula-sub" id="formulaCalc">
+              <span class="c-a">9</span> + <span class="c-b">16</span> = <span class="c-c">25</span>
+            </div>
+            <div class="triple-banner visible" id="tripleBanner">
+              <span>🏆</span>
+              <span id="tripleText">Pifagor uchligi topildi! (3-4-5)</span>
+            </div>
+          </div>
+
+          <div class="area-stats">
+            <div class="stat-mini">
+              <div class="lbl">a² yuzasi</div>
+              <div class="num c-a" id="statA2">9</div>
+            </div>
+            <div class="stat-mini">
+              <div class="lbl">b² yuzasi</div>
+              <div class="num c-b" id="statB2">16</div>
+            </div>
+            <div class="stat-mini">
+              <div class="lbl">c² yuzasi</div>
+              <div class="num c-c" id="statC2">25</div>
+            </div>
+          </div>
+
+          <div class="panel-box" style="padding: 16px;">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">
+              Mashhur Pifagor uchliklarini sinab ko‘ring:
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" data-a="3" data-b="4">3 - 4 - 5</button>
+              <button type="button" class="preset-btn" data-a="5" data-b="12">5 - 12 - 13</button>
+              <button type="button" class="preset-btn" data-a="6" data-b="8">6 - 8 - 10</button>
+              <button type="button" class="preset-btn" data-a="8" data-b="15">8 - 15 - 17</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Suvli isbot -->
+    <section class="section-card" id="suvli-isbot">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">2-bo‘lim • Fizik Tajriba</span>
+          <h2>Suvli isbot</h2>
+          <p class="section-desc">
+            Tasavvur qiling, <strong class="c-a">a²</strong> va <strong class="c-b">b²</strong> kvadratlar suv bilan to‘la idishlar. Quvurlarni oching va suv <strong class="c-c">c²</strong> idishini toshmasdan, ortib qolmasdan aynan 100% to‘ldirishini kuzating!
+          </p>
+        </div>
+      </div>
+
+      <div class="water-layout">
+        <div class="water-canvas-wrap">
+          <canvas id="waterCanvas"></canvas>
+        </div>
+
+        <div class="water-controls">
+          <div class="water-status-card">
+            <div style="font-weight: 800; font-size: 1rem;">Tajriba o‘lchamini tanlang:</div>
+            <div class="preset-row" style="margin-top: 0;">
+              <button type="button" class="preset-btn active water-preset" data-wa="3" data-wb="4">3 - 4 - 5</button>
+              <button type="button" class="preset-btn water-preset" data-wa="6" data-wb="8">6 - 8 - 10</button>
+              <button type="button" class="preset-btn water-preset" data-wa="5" data-wb="12">5 - 12 - 13</button>
+              <button type="button" class="preset-btn water-preset" data-wa="4" data-wb="7">4 - 7 - √65</button>
+            </div>
+
+            <div style="margin-top: 8px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px;">
+                <span><span class="c-c">c²</span> idishining to‘lishi:</span>
+                <span class="c-c" id="waterPctText">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="waterProgress"></div>
+              </div>
+            </div>
+
+            <div class="area-stats" style="margin-top: 4px;">
+              <div class="stat-mini">
+                <div class="lbl">a² suv</div>
+                <div class="num c-a" id="waterAVal">9 L</div>
+              </div>
+              <div class="stat-mini">
+                <div class="lbl">b² suv</div>
+                <div class="num c-b" id="waterBVal">16 L</div>
+              </div>
+              <div class="stat-mini">
+                <div class="lbl">c² hajmi</div>
+                <div class="num c-c" id="waterCVal">0 / 25 L</div>
+              </div>
+            </div>
+
+            <div class="water-btn-row">
+              <button type="button" class="btn btn-primary" id="pourBtn">💧 Suvni quyish</button>
+              <button type="button" class="btn btn-ghost" id="resetWaterBtn">↺ Qayta boshlash</button>
+            </div>
+
+            <div class="proof-msg" id="waterProofMsg">
+              Tajribani ko‘rish uchun <strong>"Suvni quyish"</strong> tugmasini bosing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Hayotiy missiyalar -->
+    <section class="section-card" id="hayotiy-missiyalar">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">3-bo‘lim • Amaliy Masalalar</span>
+          <h2>Hayotiy missiyalar</h2>
+          <p class="section-desc">
+            Pifagor teoremasi faqat daftarda emas — u hayotning har qadamida ishlaydi. Slayderlarni surib, 3 ta real vaziyatni hisoblang!
+          </p>
+        </div>
+      </div>
+
+      <div class="missions-grid">
+        <!-- Mission 1 -->
+        <article class="mission-card">
+          <div class="mission-head">
+            <div class="mission-icon">🚒</div>
+            <div>
+              <h3>1. O‘t o‘chiruvchi narvoni</h3>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Derazaga yetish uchun narvon uzunligi</div>
+            </div>
+          </div>
+          <div class="mission-scene">
+            <canvas id="mission1Canvas"></canvas>
+          </div>
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="m1A">
+                <span><span class="c-a">Bino balandligi (a)</span></span>
+                <span class="val-badge val-a" id="m1AVal">8 m</span>
+              </label>
+              <input type="range" id="m1A" class="range-a" min="3" max="20" value="8" />
+            </div>
+            <div class="slider-item">
+              <label for="m1B">
+                <span><span class="c-b">Devordan masofa (b)</span></span>
+                <span class="val-badge val-b" id="m1BVal">6 m</span>
+              </label>
+              <input type="range" id="m1B" class="range-b" min="2" max="15" value="6" />
+            </div>
+          </div>
+          <div class="mission-result">
+            <div id="m1Formula">c = √(8² + 6²) = √100</div>
+            <div class="res-main" id="m1Res">Kerakli narvon: 10.0 m</div>
+            <div class="mission-extra" id="m1Extra">✅ Standart 12 m narvon bemalol yetadi!</div>
+          </div>
+        </article>
+
+        <!-- Mission 2 -->
+        <article class="mission-card">
+          <div class="mission-head">
+            <div class="mission-icon">⚽</div>
+            <div>
+              <h3>2. Futbol zarbasi</h3>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Darvoza burchagigacha to‘p yo‘li</div>
+            </div>
+          </div>
+          <div class="mission-scene">
+            <canvas id="mission2Canvas"></canvas>
+          </div>
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="m2A">
+                <span><span class="c-a">Darvoza chizig‘igacha (a)</span></span>
+                <span class="val-badge val-a" id="m2AVal">12 m</span>
+              </label>
+              <input type="range" id="m2A" class="range-a" min="6" max="30" value="12" />
+            </div>
+            <div class="slider-item">
+              <label for="m2B">
+                <span><span class="c-b">Burchakka siljish (b)</span></span>
+                <span class="val-badge val-b" id="m2BVal">5 m</span>
+              </label>
+              <input type="range" id="m2B" class="range-b" min="1" max="16" value="5" />
+            </div>
+          </div>
+          <div class="mission-result">
+            <div id="m2Formula">c = √(12² + 5²) = √169</div>
+            <div class="res-main" id="m2Res">Zarba masofasi: 13.0 m</div>
+            <div class="mission-extra" id="m2Extra">⚡ 25 m/s tezlikda to‘p ~0.52 soniyada yetib boradi!</div>
+          </div>
+        </article>
+
+        <!-- Mission 3 -->
+        <article class="mission-card">
+          <div class="mission-head">
+            <div class="mission-icon">🌳</div>
+            <div>
+              <h3>3. Bog‘dagi qisqa yo‘l</h3>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Diagonal so‘qmoq necha metr tejaydi?</div>
+            </div>
+          </div>
+          <div class="mission-scene">
+            <canvas id="mission3Canvas"></canvas>
+          </div>
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="m3A">
+                <span><span class="c-a">1-yo‘lak (a)</span></span>
+                <span class="val-badge val-a" id="m3AVal">30 m</span>
+              </label>
+              <input type="range" id="m3A" class="range-a" min="10" max="100" step="5" value="30" />
+            </div>
+            <div class="slider-item">
+              <label for="m3B">
+                <span><span class="c-b">2-yo‘lak (b)</span></span>
+                <span class="val-badge val-b" id="m3BVal">40 m</span>
+              </label>
+              <input type="range" id="m3B" class="range-b" min="10" max="100" step="5" value="40" />
+            </div>
+          </div>
+          <div class="mission-result">
+            <div id="m3Formula">Aylanma: 30 + 40 = 70 m | Diagonal: 50.0 m</div>
+            <div class="res-main" id="m3Res">Qisqa yo‘l: 50.0 m</div>
+            <div class="mission-extra" id="m3Extra">🚶 Tejalgan masofa: 20.0 m kamroq yurasiz!</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Viktorina -->
+    <section class="section-card" id="viktorina">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">4-bo‘lim • Bilim Sinovi</span>
+          <h2>Viktorina</h2>
+          <p class="section-desc">
+            5 ta savoldan iborat testni yeching, XP ballarini to‘plang va <strong>Matematika Afsonasi</strong> darajasiga ko‘tariling!
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <aside class="xp-card">
+          <div class="rank-badge">
+            <div class="rank-label">Hozirgi darajangiz</div>
+            <div class="rank-name" id="rankTitle">Pifagor Shogirdi</div>
+            <div style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-top: 4px;">
+              <span id="xpCount">0</span> / 100 XP
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px;">
+              <span>XP taraqqiyoti</span>
+              <span id="xpPct">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="xpBarFill"></div>
+            </div>
+          </div>
+
+          <div class="rank-tiers">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 2px;">Darajalar jadvali:</div>
+            <div class="tier-item active" id="tier1">
+              <span>🌱 Pifagor Shogirdi</span>
+              <span>0–40 XP</span>
+            </div>
+            <div class="tier-item" id="tier2">
+              <span>🧭 Geometriya Ustasi</span>
+              <span>60–80 XP</span>
+            </div>
+            <div class="tier-item" id="tier3">
+              <span>👑 Matematika Afsonasi</span>
+              <span>100 XP</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="quiz-card" id="quizContainer">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Muallif: <strong>Shahram</strong> | 8-sinf Geometriya loyihasi
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // Helper: High-DPI Canvas setup
+      // ============================================================
+      function setupCanvas(canvas, cssHeight) {
+        const dpr = window.devicePixelRatio || 1;
+        const parent = canvas.parentElement;
+        const width = Math.max(260, parent.clientWidth - 24);
+        const height = cssHeight || Math.max(200, parent.clientHeight - 24);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, width, height };
+      }
+
+      function fmtNum(n) {
+        return Number.isInteger(n) ? String(n) : n.toFixed(2);
+      }
+
+      // ============================================================
+      // 1. JONLI PIFAGOR
+      // ============================================================
+      const pyCanvas = document.getElementById('pythagorasCanvas');
+      const sliderA = document.getElementById('sliderA');
+      const sliderB = document.getElementById('sliderB');
+      const valA = document.getElementById('valA');
+      const valB = document.getElementById('valB');
+      const formulaMain = document.getElementById('formulaMain');
+      const formulaCalc = document.getElementById('formulaCalc');
+      const statA2 = document.getElementById('statA2');
+      const statB2 = document.getElementById('statB2');
+      const statC2 = document.getElementById('statC2');
+      const tripleBanner = document.getElementById('tripleBanner');
+      const tripleText = document.getElementById('tripleText');
+      const presetBtns = document.querySelectorAll('.preset-btn[data-a]');
+      const toggleRangeBtn = document.getElementById('toggleRangeBtn');
+      const rangeLabel = document.getElementById('rangeLabel');
+
+      let extendedRange = false;
+
+      function setRangeMode(isExtended) {
+        extendedRange = isExtended;
+        const maxVal = isExtended ? 17 : 10;
+        sliderA.max = maxVal;
+        sliderB.max = maxVal;
+        if (Number(sliderA.value) > maxVal) sliderA.value = maxVal;
+        if (Number(sliderB.value) > maxVal) sliderB.value = maxVal;
+        rangeLabel.textContent = isExtended ? 'Slayder chegarasi: 1–17' : 'Slayder chegarasi: 1–10';
+        toggleRangeBtn.textContent = isExtended ? '1–10 rejimiga qaytish' : '1–17 rejimini yoqish';
+      }
+
+      toggleRangeBtn.addEventListener('click', () => {
+        setRangeMode(!extendedRange);
+        updatePythagoras();
+      });
+
+      function drawGridSquare(ctx, x, y, size, count, strokeColor, fillColor, angleRad, label) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angleRad);
+
+        // Background fill
+        ctx.fillStyle = fillColor;
+        ctx.fillRect(0, 0, size, size);
+
+        // 1x1 unit grid lines clipped inside the square
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, size, size);
+        ctx.clip();
+
+        const step = size / count;
+        ctx.strokeStyle = strokeColor;
+        ctx.globalAlpha = 0.34;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        const maxGrid = Math.ceil(count);
+        for (let i = 1; i < maxGrid; i++) {
+          const p = i * step;
+          ctx.moveTo(p, 0);
+          ctx.lineTo(p, size);
+          ctx.moveTo(0, p);
+          ctx.lineTo(size, p);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Outer border
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 2.4;
+        ctx.strokeRect(0, 0, size, size);
+
+        // Center area label (upright)
+        ctx.translate(size / 2, size / 2);
+        ctx.rotate(-angleRad);
+        ctx.fillStyle = 'rgba(7, 11, 20, 0.72)';
+        const textWidth = ctx.measureText(label).width + 16;
+        ctx.beginPath();
+        ctx.roundRect(-textWidth / 2, -13, textWidth, 26, 8);
+        ctx.fill();
+        ctx.fillStyle = strokeColor;
+        ctx.font = '800 13px Inter, Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, 0, 1);
+
+        ctx.restore();
+      }
+
+      function drawPythagorasCanvas(a, b) {
+        const { ctx, width, height } = setupCanvas(pyCanvas, 430);
+        ctx.clearRect(0, 0, width, height);
+
+        const c = Math.sqrt(a * a + b * b);
+
+        // Bounding box of triangle + 3 outward squares in unit coordinates:
+        // Right angle C = (0, 0), B = (0, -a), A = (b, 0)
+        // Left square on a: [-a, 0] x [-a, 0]
+        // Bottom square on b: [0, b] x [0, b]
+        // Hypotenuse square on c: goes along vector (b, a) and outward normal (a, -b)
+        // Corners of c-square: B=(0,-a), A=(b,0), A'=(b+a, -b), B'=(a, -a-b)
+        const minX = -a;
+        const maxX = b + a;
+        const minY = -(a + b);
+        const maxY = b;
+
+        const totalUnitsW = maxX - minX; // 2a + b
+        const totalUnitsH = maxY - minY; // a + 2b
+        const pad = 42;
+        const scale = Math.min((width - pad * 2) / totalUnitsW, (height - pad * 2) / totalUnitsH);
+
+        const figW = totalUnitsW * scale;
+        const figH = totalUnitsH * scale;
+        const offsetX = (width - figW) / 2 - minX * scale;
+        const offsetY = (height - figH) / 2 - minY * scale;
+
+        const Cx = offsetX;
+        const Cy = offsetY;
+        const Bx = Cx;
+        const By = Cy - a * scale;
+        const Ax = Cx + b * scale;
+        const Ay = Cy;
+
+        // 1) Square on leg a (left of BC)
+        drawGridSquare(
+          ctx,
+          Cx - a * scale,
+          Cy - a * scale,
+          a * scale,
+          a,
+          '#22d3ee',
+          'rgba(34, 211, 238, 0.14)',
+          0,
+          `a² = ${a * a}`
+        );
+
+        // 2) Square on leg b (below CA)
+        drawGridSquare(
+          ctx,
+          Cx,
+          Cy,
+          b * scale,
+          b,
+          '#34d399',
+          'rgba(16, 185, 129, 0.14)',
+          0,
+          `b² = ${b * b}`
+        );
+
+        // 3) Square on hypotenuse c (outward from B -> A)
+        // Vector from B to A is (b, a). Outward vector is (a, -b).
+        // If we start at B' = (Cx + a*scale, Cy - (a+b)*scale),
+        // local X along (b, a) and local Y along (-a, b) gives exact outward square!
+        const hypAngle = Math.atan2(a, b);
+        const BprimeX = Cx + a * scale;
+        const BprimeY = Cy - (a + b) * scale;
+        drawGridSquare(
+          ctx,
+          BprimeX,
+          BprimeY,
+          c * scale,
+          c,
+          '#fbbf24',
+          'rgba(251, 191, 36, 0.14)',
+          hypAngle,
+          `c² = ${a * a + b * b}`
+        );
+
+        // 4) Triangle fill
+        ctx.beginPath();
+        ctx.moveTo(Cx, Cy);
+        ctx.lineTo(Bx, By);
+        ctx.lineTo(Ax, Ay);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(241, 245, 249, 0.08)';
+        ctx.fill();
+
+        // Right angle marker at C
+        const rm = Math.min(16, a * scale * 0.45, b * scale * 0.45);
+        ctx.beginPath();
+        ctx.moveTo(Cx, Cy - rm);
+        ctx.lineTo(Cx + rm, Cy - rm);
+        ctx.lineTo(Cx + rm, Cy);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Triangle edges highlighted
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(Cx, Cy);
+        ctx.lineTo(Bx, By);
+        ctx.strokeStyle = '#22d3ee';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(Cx, Cy);
+        ctx.lineTo(Ax, Ay);
+        ctx.strokeStyle = '#34d399';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(Bx, By);
+        ctx.lineTo(Ax, Ay);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.stroke();
+
+        // Side labels along triangle sides
+        ctx.font = '800 13px Inter, Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        function drawPill(px, py, text, color) {
+          const w = ctx.measureText(text).width + 12;
+          ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
+          ctx.beginPath();
+          ctx.roundRect(px - w / 2, py - 11, w, 22, 6);
+          ctx.fill();
+          ctx.fillStyle = color;
+          ctx.fillText(text, px, py + 0.5);
+        }
+
+        drawPill(Cx - 16, (Cy + By) / 2, `a=${a}`, '#22d3ee');
+        drawPill((Cx + Ax) / 2, Cy + 15, `b=${b}`, '#34d399');
+        drawPill((Bx + Ax) / 2 + 12, (By + Ay) / 2 - 12, `c=${fmtNum(c)}`, '#fbbf24');
+      }
+
+      function updatePythagoras() {
+        const a = Number(sliderA.value);
+        const b = Number(sliderB.value);
+        const a2 = a * a;
+        const b2 = b * b;
+        const c2 = a2 + b2;
+        const c = Math.sqrt(c2);
+        const isInt = Number.isInteger(c);
+
+        valA.textContent = a;
+        valB.textContent = b;
+        statA2.textContent = a2;
+        statB2.textContent = b2;
+        statC2.textContent = c2;
+
+        if (isInt) {
+          formulaMain.innerHTML = `<span class="c-a">${a}²</span> + <span class="c-b">${b}²</span> = <span class="c-c">${c}²</span>`;
+          formulaCalc.innerHTML = `<span class="c-a">${a2}</span> + <span class="c-b">${b2}</span> = <span class="c-c">${c2}</span>`;
+          tripleBanner.classList.add('visible');
+          tripleText.textContent = `Pifagor uchligi topildi! (${a}-${b}-${c})`;
+        } else {
+          formulaMain.innerHTML = `<span class="c-a">${a}²</span> + <span class="c-b">${b}²</span> = <span class="c-c">c²</span>`;
+          formulaCalc.innerHTML = `<span class="c-a">${a2}</span> + <span class="c-b">${b2}</span> = <span class="c-c">${c2}</span> &nbsp;|&nbsp; c = √${c2} ≈ <span class="c-c">${c.toFixed(2)}</span>`;
+          tripleBanner.classList.remove('visible');
+        }
+
+        presetBtns.forEach(btn => {
+          const pa = Number(btn.dataset.a);
+          const pb = Number(btn.dataset.b);
+          const match = (pa === a && pb === b) || (pa === b && pb === a);
+          btn.classList.toggle('active', match);
+        });
+
+        drawPythagorasCanvas(a, b);
+      }
+
+      sliderA.addEventListener('input', updatePythagoras);
+      sliderB.addEventListener('input', updatePythagoras);
+
+      presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pa = Number(btn.dataset.a);
+          const pb = Number(btn.dataset.b);
+          if (pa > 10 || pb > 10) {
+            setRangeMode(true);
+          }
+          sliderA.value = pa;
+          sliderB.value = pb;
+          updatePythagoras();
+        });
+      });
+
+      // ============================================================
+      // 2. SUVLI ISBOT
+      // ============================================================
+      const waterCanvas = document.getElementById('waterCanvas');
+      const pourBtn = document.getElementById('pourBtn');
+      const resetWaterBtn = document.getElementById('resetWaterBtn');
+      const waterProgress = document.getElementById('waterProgress');
+      const waterPctText = document.getElementById('waterPctText');
+      const waterAVal = document.getElementById('waterAVal');
+      const waterBVal = document.getElementById('waterBVal');
+      const waterCVal = document.getElementById('waterCVal');
+      const waterProofMsg = document.getElementById('waterProofMsg');
+      const waterPresetBtns = document.querySelectorAll('.water-preset');
+
+      let wState = {
+        a: 3,
+        b: 4,
+        progress: 0, // 0 = full a² & b², empty c²; 1 = empty a² & b², full c²
+        pouring: false,
+        animId: null,
+        wavePhase: 0
+      };
+
+      function updateWaterStats() {
+        const a2 = wState.a * wState.a;
+        const b2 = wState.b * wState.b;
+        const c2 = a2 + b2;
+        const p = wState.progress;
+
+        const remA = a2 * (1 - p);
+        const remB = b2 * (1 - p);
+        const filledC = c2 * p;
+        const pct = Math.round(p * 100);
+
+        waterAVal.textContent = `${remA.toFixed(1).replace(/\.0$/, '')} L`;
+        waterBVal.textContent = `${remB.toFixed(1).replace(/\.0$/, '')} L`;
+        waterCVal.textContent = `${filledC.toFixed(1).replace(/\.0$/, '')} / ${c2} L`;
+        waterPctText.textContent = `${pct}%`;
+        waterProgress.style.width = `${pct}%`;
+
+        if (p >= 1) {
+          waterProofMsg.classList.add('done');
+          waterProofMsg.innerHTML = `✅ Isbotlandi! <strong>${a2} L + ${b2} L = ${c2} L</strong> — c² idishi aynan 100% to‘ldi!`;
+          pourBtn.disabled = true;
+        } else if (wState.pouring) {
+          waterProofMsg.classList.remove('done');
+          waterProofMsg.innerHTML = `💧 Suv quvurlardan <strong>c²</strong> idishiga oqib tushmoqda...`;
+          pourBtn.disabled = true;
+        } else {
+          waterProofMsg.classList.remove('done');
+          waterProofMsg.innerHTML = `Tajribani ko‘rish uchun <strong>"Suvni quyish"</strong> tugmasini bosing.`;
+          pourBtn.disabled = false;
+        }
+      }
+
+      function drawTank(ctx, x, y, size, fillRatio, colorTop, colorBottom, label, wavePhase, isPouring) {
+        // Tank glass background
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+        ctx.beginPath();
+        ctx.roundRect(x, y, size, size, 8);
+        ctx.fill();
+
+        // Liquid clipped inside
+        if (fillRatio > 0.002) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(x + 2, y + 2, size - 4, size - 4, 6);
+          ctx.clip();
+
+          const fillH = (size - 4) * fillRatio;
+          const topY = y + size - 2 - fillH;
+
+          const grad = ctx.createLinearGradient(x, topY, x, y + size);
+          grad.addColorStop(0, colorTop);
+          grad.addColorStop(1, colorBottom);
+
+          ctx.beginPath();
+          ctx.moveTo(x, y + size);
+          ctx.lineTo(x, topY);
+
+          const amp = (fillRatio > 0.02 && fillRatio < 0.99 && isPouring) ? 4 : 1.5;
+          for (let px = 0; px <= size; px += 6) {
+            const wy = topY + Math.sin(px * 0.08 + wavePhase) * amp;
+            ctx.lineTo(x + px, wy);
+          }
+          ctx.lineTo(x + size, y + size);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Specular highlight
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          ctx.fillRect(x + 6, topY + 4, 5, Math.max(0, fillH - 8));
+          ctx.restore();
+        }
+
+        // Tank outline
+        ctx.strokeStyle = colorTop;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(x, y, size, size, 8);
+        ctx.stroke();
+
+        // Label
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 13px Inter, Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x + size / 2, y - 10);
+        ctx.restore();
+      }
+
+      function drawWaterScene() {
+        const { ctx, width, height } = setupCanvas(waterCanvas, 390);
+        ctx.clearRect(0, 0, width, height);
+
+        const a = wState.a;
+        const b = wState.b;
+        const c = Math.sqrt(a * a + b * b);
+        const p = wState.progress;
+
+        // Scale so top row (a-square + gap + b-square) and bottom c-square fit nicely
+        const maxTopW = a + b + 4;
+        const maxH = Math.max(a, b) + c + 4.5;
+        const unit = Math.min((width - 60) / Math.max(maxTopW, c + 4), (height - 70) / maxH);
+
+        const sizeA = Math.max(44, a * unit);
+        const sizeB = Math.max(44, b * unit);
+        const sizeC = Math.max(62, c * unit);
+
+        const gapX = Math.min(70, width * 0.14);
+        const topRowW = sizeA + gapX + sizeB;
+        const startX = (width - topRowW) / 2;
+
+        const maxTopSize = Math.max(sizeA, sizeB);
+        const topBaseY = 36 + maxTopSize;
+        const tankAX = startX;
+        const tankAY = topBaseY - sizeA;
+        const tankBX = startX + sizeA + gapX;
+        const tankBY = topBaseY - sizeB;
+
+        const tankCX = (width - sizeC) / 2;
+        const tankCY = topBaseY + 62;
+
+        // Pipes from bottom centers of A and B to top of C
+        const pAx = tankAX + sizeA / 2;
+        const pAy = tankAY + sizeA;
+        const pBx = tankBX + sizeB / 2;
+        const pBy = tankBY + sizeB;
+        const pCxLeft = tankCX + sizeC * 0.3;
+        const pCxRight = tankCX + sizeC * 0.7;
+        const pCy = tankCY;
+        const midY = topBaseY + 30;
+
+        // Pipe backgrounds
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+
+        ctx.beginPath();
+        ctx.moveTo(pAx, pAy);
+        ctx.lineTo(pAx, midY);
+        ctx.lineTo(pCxLeft, midY);
+        ctx.lineTo(pCxLeft, pCy);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(pBx, pBy);
+        ctx.lineTo(pBx, midY);
+        ctx.lineTo(pCxRight, midY);
+        ctx.lineTo(pCxRight, pCy);
+        ctx.stroke();
+
+        // Active flowing liquid inside pipes when pouring
+        if (wState.pouring && p > 0 && p < 1) {
+          ctx.lineWidth = 6;
+          ctx.setLineDash([12, 10]);
+          ctx.lineDashOffset = -wState.wavePhase * 16;
+
+          ctx.strokeStyle = '#22d3ee';
+          ctx.beginPath();
+          ctx.moveTo(pAx, pAy);
+          ctx.lineTo(pAx, midY);
+          ctx.lineTo(pCxLeft, midY);
+          ctx.lineTo(pCxLeft, pCy + 14);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#34d399';
+          ctx.beginPath();
+          ctx.moveTo(pBx, pBy);
+          ctx.lineTo(pBx, midY);
+          ctx.lineTo(pCxRight, midY);
+          ctx.lineTo(pCxRight, pCy + 14);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+        }
+
+        // Plus sign between A and B
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '900 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('+', tankAX + sizeA + gapX / 2, topBaseY - maxTopSize / 2 + 6);
+
+        // Draw tanks
+        drawTank(
+          ctx, tankAX, tankAY, sizeA, 1 - p,
+          '#22d3ee', '#0891b2', `a² = ${a * a}`, wState.wavePhase, wState.pouring
+        );
+        drawTank(
+          ctx, tankBX, tankBY, sizeB, 1 - p,
+          '#34d399', '#059669', `b² = ${b * b}`, wState.wavePhase + 1.5, wState.pouring
+        );
+        drawTank(
+          ctx, tankCX, tankCY, sizeC, p,
+          '#fbbf24', '#0d9488', `c² = ${a * a + b * b}`, wState.wavePhase + 3.1, wState.pouring
+        );
+      }
+
+      function animateWater() {
+        wState.wavePhase += 0.14;
+        if (wState.pouring) {
+          wState.progress = Math.min(1, wState.progress + 0.0085);
+          updateWaterStats();
+          if (wState.progress >= 1) {
+            wState.pouring = false;
+            updateWaterStats();
+          }
+        }
+        drawWaterScene();
+        if (wState.pouring) {
+          wState.animId = requestAnimationFrame(animateWater);
+        } else {
+          wState.animId = null;
+        }
+      }
+
+      function startPouring() {
+        if (wState.progress >= 1 || wState.pouring) return;
+        wState.pouring = true;
+        updateWaterStats();
+        if (!wState.animId) {
+          wState.animId = requestAnimationFrame(animateWater);
+        }
+      }
+
+      function resetWater() {
+        if (wState.animId) {
+          cancelAnimationFrame(wState.animId);
+          wState.animId = null;
+        }
+        wState.pouring = false;
+        wState.progress = 0;
+        updateWaterStats();
+        drawWaterScene();
+      }
+
+      pourBtn.addEventListener('click', startPouring);
+      resetWaterBtn.addEventListener('click', resetWater);
+
+      waterPresetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          waterPresetBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          wState.a = Number(btn.dataset.wa);
+          wState.b = Number(btn.dataset.wb);
+          resetWater();
+        });
+      });
+
+      // ============================================================
+      // 3. HAYOTIY MISSIYALAR
+      // ============================================================
+      const m1A = document.getElementById('m1A');
+      const m1B = document.getElementById('m1B');
+      const m1AVal = document.getElementById('m1AVal');
+      const m1BVal = document.getElementById('m1BVal');
+      const m1Formula = document.getElementById('m1Formula');
+      const m1Res = document.getElementById('m1Res');
+      const m1Extra = document.getElementById('m1Extra');
+      const m1Canvas = document.getElementById('mission1Canvas');
+
+      function updateMission1() {
+        const a = Number(m1A.value);
+        const b = Number(m1B.value);
+        const c2 = a * a + b * b;
+        const c = Math.sqrt(c2);
+
+        m1AVal.textContent = `${a} m`;
+        m1BVal.textContent = `${b} m`;
+        m1Formula.textContent = `c = √(${a}² + ${b}²) = √${c2}`;
+        m1Res.textContent = `Kerakli narvon: ${c.toFixed(1)} m`;
+
+        if (c <= 12) {
+          m1Extra.style.color = 'var(--emerald-bright)';
+          m1Extra.textContent = `✅ Standart 12 m narvon yetadi (zaxira: ${(12 - c).toFixed(1)} m).`;
+        } else {
+          m1Extra.style.color = 'var(--gold)';
+          m1Extra.textContent = `⚠️ 12 m narvon kalta! Kamida ${Math.ceil(c)} m narvon kerak.`;
+        }
+
+        const { ctx, width, height } = setupCanvas(m1Canvas, 198);
+        ctx.clearRect(0, 0, width, height);
+
+        const groundY = height - 26;
+        const wallX = 56;
+        const maxDrawH = height - 54;
+        const maxDrawW = width - 96;
+        const topY = groundY - (a / 20) * maxDrawH;
+        const baseX = wallX + (b / 15) * maxDrawW;
+
+        // Ground
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(12, groundY);
+        ctx.lineTo(width - 12, groundY);
+        ctx.stroke();
+
+        // Building
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+        ctx.fillRect(18, topY - 12, wallX - 18, groundY - topY + 12);
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(18, topY - 12, wallX - 18, groundY - topY + 12);
+
+        // Window at topY
+        ctx.fillStyle = 'rgba(251, 146, 60, 0.85)';
+        ctx.fillRect(34, topY - 4, 18, 16);
+
+        // Height line (a)
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(wallX, groundY);
+        ctx.lineTo(wallX, topY);
+        ctx.stroke();
+
+        // Ground distance (b)
+        ctx.strokeStyle = '#34d399';
+        ctx.beginPath();
+        ctx.moveTo(wallX, groundY);
+        ctx.lineTo(baseX, groundY);
+        ctx.stroke();
+
+        // Ladder (c)
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(wallX, topY);
+        ctx.lineTo(baseX, groundY);
+        ctx.stroke();
+
+        // Fire truck box
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.roundRect(baseX - 10, groundY - 16, 30, 14, 4);
+        ctx.fill();
+
+        // Labels
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillStyle = '#22d3ee';
+        ctx.fillText(`a=${a}m`, wallX + 6, (groundY + topY) / 2);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText(`b=${b}m`, (wallX + baseX) / 2 - 12, groundY + 16);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText(`c=${c.toFixed(1)}m`, (wallX + baseX) / 2 + 8, (topY + groundY) / 2 - 8);
+      }
+
+      m1A.addEventListener('input', updateMission1);
+      m1B.addEventListener('input', updateMission1);
+
+      // Mission 2: Futbol zarbasi
+      const m2A = document.getElementById('m2A');
+      const m2B = document.getElementById('m2B');
+      const m2AVal = document.getElementById('m2AVal');
+      const m2BVal = document.getElementById('m2BVal');
+      const m2Formula = document.getElementById('m2Formula');
+      const m2Res = document.getElementById('m2Res');
+      const m2Extra = document.getElementById('m2Extra');
+      const m2Canvas = document.getElementById('mission2Canvas');
+
+      function updateMission2() {
+        const a = Number(m2A.value);
+        const b = Number(m2B.value);
+        const c2 = a * a + b * b;
+        const c = Math.sqrt(c2);
+        const timeSec = c / 25;
+
+        m2AVal.textContent = `${a} m`;
+        m2BVal.textContent = `${b} m`;
+        m2Formula.textContent = `c = √(${a}² + ${b}²) = √${c2}`;
+        m2Res.textContent = `Zarba masofasi: ${c.toFixed(1)} m`;
+        m2Extra.textContent = `⚡ 25 m/s tezlikda to‘p ~${timeSec.toFixed(2)} soniyada yetadi!`;
+
+        const { ctx, width, height } = setupCanvas(m2Canvas, 198);
+        ctx.clearRect(0, 0, width, height);
+
+        // Pitch background
+        ctx.fillStyle = 'rgba(6, 78, 59, 0.35)';
+        ctx.fillRect(14, 14, width - 28, height - 28);
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(14, 14, width - 28, height - 28);
+
+        const goalX = width - 36;
+        const goalCenterY = height / 2 + 28;
+        const goalTopY = goalCenterY - (b / 16) * (height * 0.56);
+        const ballX = goalX - (a / 30) * (width - 96);
+        const ballY = goalCenterY;
+
+        // Goal post line
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(goalX, goalTopY - 8);
+        ctx.lineTo(goalX, goalCenterY + 14);
+        ctx.stroke();
+
+        // Leg a (horizontal)
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ballX, ballY);
+        ctx.lineTo(goalX, ballY);
+        ctx.stroke();
+
+        // Leg b (vertical along goal line)
+        ctx.strokeStyle = '#34d399';
+        ctx.beginPath();
+        ctx.moveTo(goalX, ballY);
+        ctx.lineTo(goalX, goalTopY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Diagonal shot c
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(ballX, ballY);
+        ctx.lineTo(goalX, goalTopY);
+        ctx.stroke();
+
+        // Ball
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ballX, ballY, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Target X
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(goalX, goalTopY, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillStyle = '#22d3ee';
+        ctx.fillText(`a=${a}m`, (ballX + goalX) / 2 - 14, ballY + 16);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText(`b=${b}m`, goalX - 38, (ballY + goalTopY) / 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText(`c=${c.toFixed(1)}m`, (ballX + goalX) / 2 - 22, (ballY + goalTopY) / 2 - 10);
+      }
+
+      m2A.addEventListener('input', updateMission2);
+      m2B.addEventListener('input', updateMission2);
+
+      // Mission 3: Bog'dagi qisqa yo'l
+      const m3A = document.getElementById('m3A');
+      const m3B = document.getElementById('m3B');
+      const m3AVal = document.getElementById('m3AVal');
+      const m3BVal = document.getElementById('m3BVal');
+      const m3Formula = document.getElementById('m3Formula');
+      const m3Res = document.getElementById('m3Res');
+      const m3Extra = document.getElementById('m3Extra');
+      const m3Canvas = document.getElementById('mission3Canvas');
+
+      function updateMission3() {
+        const a = Number(m3A.value);
+        const b = Number(m3B.value);
+        const walkAround = a + b;
+        const c = Math.sqrt(a * a + b * b);
+        const saved = walkAround - c;
+
+        m3AVal.textContent = `${a} m`;
+        m3BVal.textContent = `${b} m`;
+        m3Formula.textContent = `Aylanma: ${a} + ${b} = ${walkAround} m | Diagonal: ${c.toFixed(1)} m`;
+        m3Res.textContent = `Qisqa yo‘l: ${c.toFixed(1)} m`;
+        m3Extra.textContent = `🚶 Tejalgan masofa: ${saved.toFixed(1)} m kamroq yurasiz!`;
+
+        const { ctx, width, height } = setupCanvas(m3Canvas, 198);
+        ctx.clearRect(0, 0, width, height);
+
+        const padX = 44;
+        const padY = 28;
+        const maxW = width - padX * 2;
+        const maxH = height - padY * 2;
+        const scale = Math.min(maxW / Math.max(a, 10), maxH / Math.max(b, 10));
+        const drawW = Math.max(46, a * scale);
+        const drawH = Math.max(40, b * scale);
+        const x0 = (width - drawW) / 2;
+        const y0 = (height - drawH) / 2;
+
+        // Park lawn
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
+        ctx.fillRect(x0, y0, drawW, drawH);
+
+        // Trees decoration
+        ctx.font = '15px sans-serif';
+        ctx.fillText('🌲', x0 + drawW * 0.25, y0 + drawH * 0.35);
+        ctx.fillText('🌳', x0 + drawW * 0.65, y0 + drawH * 0.72);
+
+        // Sidewalk a (top) and b (right)
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#22d3ee';
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x0 + drawW, y0);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#34d399';
+        ctx.beginPath();
+        ctx.moveTo(x0 + drawW, y0);
+        ctx.lineTo(x0 + drawW, y0 + drawH);
+        ctx.stroke();
+
+        // Diagonal shortcut c
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x0 + drawW, y0 + drawH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Start & End markers
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(x0, y0, 5, 0, Math.PI * 2);
+        ctx.arc(x0 + drawW, y0 + drawH, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillStyle = '#22d3ee';
+        ctx.fillText(`a=${a}m`, x0 + drawW / 2 - 15, y0 - 8);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText(`b=${b}m`, x0 + drawW + 6, y0 + drawH / 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText(`c=${c.toFixed(1)}m`, x0 + drawW / 2 - 22, y0 + drawH / 2 + 14);
+      }
+
+      m3A.addEventListener('input', updateMission3);
+      m3B.addEventListener('input', updateMission3);
+
+      // ============================================================
+      // 4. VIKTORINA (5 savol, XP, darajalar, qisqa tushuntirish)
+      // ============================================================
+      const quizQuestions = [
+        {
+          question: "To‘g‘ri burchakli uchburchakning katetlari 6 sm va 8 sm bo‘lsa, gipotenuza nechaga teng?",
+          options: ["10 sm", "12 sm", "14 sm", "48 sm"],
+          correct: 0,
+          explain: "Pifagor teoremasiga ko‘ra: c² = 6² + 8² = 36 + 64 = 100. Demak, c = √100 = 10 sm!"
+        },
+        {
+          question: "Gipotenuzasi 13 sm, bitta kateti 5 sm bo‘lgan to‘g‘ri burchakli uchburchakning ikkinchi katetini toping.",
+          options: ["8 sm", "10 sm", "12 sm", "18 sm"],
+          correct: 2,
+          explain: "b² = c² − a² = 13² − 5² = 169 − 25 = 144. Shuning uchun b = √144 = 12 sm (5-12-13 Pifagor uchligi)."
+        },
+        {
+          question: "Quyidagi sonlar uchligidan qaysi biri Pifagor uchligi (to‘g‘ri burchakli uchburchak tomonlari) hisoblanadi?",
+          options: ["4 - 5 - 6", "8 - 15 - 17", "5 - 10 - 12", "7 - 9 - 11"],
+          correct: 1,
+          explain: "Tekshiramiz: 8² + 15² = 64 + 225 = 289, va 17² = 289. Tenglik bajarilgani uchun 8-15-17 — haqiqiy Pifagor uchligi!"
+        },
+        {
+          question: "Agar katetlardagi kvadratlarning yuzalari 9 sm² va 16 sm² bo‘lsa, gipotenuzadagi kvadratning yuzasi necha sm² bo‘ladi?",
+          options: ["7 sm²", "12 sm²", "25 sm²", "144 sm²"],
+          correct: 2,
+          explain: "a² + b² = c² qoidasiga ko‘ra, ikkita kichik kvadrat yuzalari yig‘indisi katta kvadrat yuzasiga teng: 9 + 16 = 25 sm²."
+        },
+        {
+          question: "To‘g‘ri to‘rtburchak shaklidagi maydonning tomonlari 9 m va 12 m. Burchakdan burchakka diagonal bo‘ylab kesib o‘tilsa, necha metr yo‘l tejaladi?",
+          options: ["3 metr", "6 metr", "15 metr", "21 metr"],
+          correct: 1,
+          explain: "Aylanma yo‘l: 9 + 12 = 21 m. Diagonal: √(9² + 12²) = √(81 + 144) = √225 = 15 m. Tejalgan masofa: 21 − 15 = 6 m!"
+        }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      const rankTitle = document.getElementById('rankTitle');
+      const xpCount = document.getElementById('xpCount');
+      const xpPct = document.getElementById('xpPct');
+      const xpBarFill = document.getElementById('xpBarFill');
+      const navXpText = document.getElementById('navXpText');
+      const tier1 = document.getElementById('tier1');
+      const tier2 = document.getElementById('tier2');
+      const tier3 = document.getElementById('tier3');
+
+      let qState = {
+        index: 0,
+        xp: 0,
+        correctCount: 0,
+        answered: false
+      };
+
+      function getRankName(xp) {
+        if (xp >= 100) return "Matematika Afsonasi";
+        if (xp >= 60) return "Geometriya Ustasi";
+        return "Pifagor Shogirdi";
+      }
+
+      function updateXpUI() {
+        const rank = getRankName(qState.xp);
+        rankTitle.textContent = rank;
+        xpCount.textContent = qState.xp;
+        xpPct.textContent = `${qState.xp}%`;
+        xpBarFill.style.width = `${qState.xp}%`;
+        navXpText.textContent = `${qState.xp} XP • ${rank}`;
+
+        tier1.classList.toggle('active', qState.xp < 60);
+        tier2.classList.toggle('active', qState.xp >= 60 && qState.xp < 100);
+        tier3.classList.toggle('active', qState.xp >= 100);
+      }
+
+      function renderQuiz() {
+        updateXpUI();
+
+        if (qState.index >= quizQuestions.length) {
+          const rank = getRankName(qState.xp);
+          const emoji = qState.xp >= 100 ? '👑' : qState.xp >= 60 ? '🧭' : '🌱';
+          quizContainer.innerHTML = `
+            <div class="quiz-summary">
+              <div style="font-size: 3rem;">${emoji}</div>
+              <h3 style="font-size: 1.5rem; font-weight: 900;">Viktorina yakunlandi!</h3>
+              <p style="color: var(--text-secondary); max-width: 44ch;">
+                Siz 5 ta savoldan <strong>${qState.correctCount}</strong> tasiga to‘g‘ri javob berdingiz va <strong class="c-c">${qState.xp} XP</strong> to‘pladingiz.
+              </p>
+              <div class="rank-badge" style="width: 100%; max-width: 340px;">
+                <div class="rank-label">Yakuniy unvon</div>
+                <div class="rank-name">${rank}</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="restartQuizBtn">↺ Qaytadan yechish</button>
+            </div>
+          `;
+          document.getElementById('restartQuizBtn').addEventListener('click', () => {
+            qState = { index: 0, xp: 0, correctCount: 0, answered: false };
+            renderQuiz();
+          });
+          return;
+        }
+
+        const q = quizQuestions[qState.index];
+        const letters = ['A', 'B', 'C', 'D'];
+
+        quizContainer.innerHTML = `
+          <div class="quiz-top">
+            <span>Savol ${qState.index + 1} / ${quizQuestions.length}</span>
+            <span class="c-c">+20 XP har bir to‘g‘ri javob uchun</span>
+          </div>
+          <div class="quiz-question">${q.question}</div>
+          <div class="options-grid">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="opt-btn" data-idx="${idx}">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-emerald" id="nextQBtn" style="display: none;">
+              ${qState.index === quizQuestions.length - 1 ? 'Natijani ko‘rish →' : 'Keyingi savol →'}
+            </button>
+          </div>
+        `;
+
+        const optBtns = quizContainer.querySelectorAll('.opt-btn');
+        const feedbackEl = document.getElementById('quizFeedback');
+        const nextBtn = document.getElementById('nextQBtn');
+
+        optBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (qState.answered) return;
+            qState.answered = true;
+            const chosen = Number(btn.dataset.idx);
+            const isCorrect = chosen === q.correct;
+
+            optBtns.forEach((b, i) => {
+              b.disabled = true;
+              if (i === q.correct) b.classList.add('correct');
+              else if (i === chosen && !isCorrect) b.classList.add('wrong');
+            });
+
+            if (isCorrect) {
+              qState.xp += 20;
+              qState.correctCount += 1;
+              updateXpUI();
+              feedbackEl.className = 'quiz-feedback show ok';
+              feedbackEl.innerHTML = `<strong>🎉 To‘g‘ri! +20 XP</strong><br>${q.explain}`;
+            } else {
+              feedbackEl.className = 'quiz-feedback show bad';
+              feedbackEl.innerHTML = `<strong>❌ Xato javob. Qisqa tushuntirish:</strong><br>${q.explain}`;
+            }
+
+            nextBtn.style.display = 'inline-flex';
+          });
+        });
+
+        nextBtn.addEventListener('click', () => {
+          qState.index += 1;
+          qState.answered = false;
+          renderQuiz();
+        });
+      }
+
+      // ============================================================
+      // Init & Resize handling
+      // ============================================================
+      function renderAll() {
+        updatePythagoras();
+        updateWaterStats();
+        drawWaterScene();
+        updateMission1();
+        updateMission2();
+        updateMission3();
+      }
+
+      window.addEventListener('resize', () => {
+        drawPythagorasCanvas(Number(sliderA.value), Number(sliderB.value));
+        drawWaterScene();
+        updateMission1();
+        updateMission2();
+        updateMission3();
+      });
+
+      renderAll();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
